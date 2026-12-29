@@ -1,0 +1,16 @@
+Toy chain [2, 18, 75, 5] duplicate counts with exponent caps 3 and 4: [0, 48]
+Rational inequalities checked for each integer M from 64 to 1000.
+M=1000000000000, Y=5000, pi(Y)=669, L=241, g=2
+  A(x)-pi(x) >= 1 throughout [125000000001, 1000000000001]
+M=1000000000000000, Y=10000, pi(Y)=1229, L=300, g=4
+  A(x)-pi(x) >= 3 throughout [1000000000001, 1000000000000001]
+M=1000000000000000000, Y=1000000, pi(Y)=78498, L=360, g=218
+  A(x)-pi(x) >= 217 throughout [1000000000000000001, 1000000000000000001]
+M=115792089237316195423570985008687907853269984665640564039457584007913129639936, Y=50000, pi(Y)=5133, L=1537, g=3
+  A(x)-pi(x) >= 2 throughout [125000000000001, 115792089237316195423570985008687907853269984665640564039457584007913129639937]
+Truncation tail, modulus exponent, and limiting power factor: OK
+Product Bonferroni inequality tested on 10000 hit vectors
+a=5/2, z=19, T=10000: 523 surviving pairs, first (43, 107)
+a=7/3, z=31, T=10000: 739 surviving pairs, first (47, 109)
+a=17/8, z=97, T=20000: 414 surviving pairs, first (457, 971)
+a=274/83, z=101, T=50000: 941 surviving pairs, first (3911, 12911)

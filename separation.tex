@@ -1,0 +1,283 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={More separated generators than primes on long intervals},pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Separated multiplicative generators}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.8em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\pauth}{\par\vspace{8pt}{\large Juan Camilo Osorio Oviedo}\par
+{\small\href{mailto:jucosorioov@unal.edu.co}{jucosorioov@unal.edu.co}\enspace
+$\cdot$\enspace 29 December 2026}\par}
+\newcommand{\aiack}{\paragraph{Research assistance.}
+OpenAI Codex developed the argument and prepared the manuscript and code. Separate AI agents checked the proof. This work awaits independent human review.}
+\newcommand{\hdr}[1]{\begin{center}
+{\small\sffamily\bfseries\color{sea}ERD\H OS PROBLEM 951\quad $\cdot$\quad RESEARCH NOTE}\par\vspace{8pt}
+{\LARGE\bfseries\color{ink}#1\par}\pauth\end{center}}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\bk}{\mathbf b}
+\DeclareMathOperator{\vol}{vol}
+\begin{document}
+\hdr{More separated generators than primes\\on long intervals}
+
+\begin{abstract}
+For every sufficiently large prescribed $X$ we construct an infinite system of real generators whose distinct power products are at least one apart and whose counting function at $X$ exceeds $\pi(X)$ by $\gg X^{1/3}/(\log X)^2$. A single system can also beat $\pi(x)$ throughout $[(\log X)^4,X]$ for any sufficiently large prescribed $X$. The construction replaces short lists of primes by longer lists of integers with only very long multiplicative relations. Slightly increasing all logarithms creates the space needed to perturb away those relations. This gives an asymptotic negative answer to the finite extremal question of Erd\H os (1969). Whether one fixed system can violate the inequality at arbitrarily large arguments remains open here.
+\end{abstract}
+
+\section{The finite and eventual questions}
+
+Call $1<a_1<a_2<\dots$ \emph{separated} if for distinct finitely supported vectors $u,v$ of nonnegative integers,
+\[
+ \left|\prod_i a_i^{u_i}-\prod_i a_i^{v_i}\right|\ge 1.
+\]
+The empty product is included. Let $A(x)=\#\{i:a_i\le x\}$. Write $F(x)$ for the maximum number of separated generators in $(1,x]$ when only a finite list is required. The singleton products already give a finite upper bound. For integer generators the bound $\pi(x)$ is sharp. Indeed, more generators give a rational dependence of the prime valuation vectors, hence two equal products after clearing denominators.
+
+The last question on p.~82 of Erd\H os~\cite{E69} asks about the finite maximum, with the size cutoff implicit. The later question, attributed to Shapiro~\cite{E77,E80}, concerns $A(x)$. Small finite violations of $A(x)\le\pi(x)$ are known, as is extension of a finite list to an infinite system~\cite{EP,Box}. We use the logarithmic boxes and forbidden strips of the finite certification method~\cite{Box}. The new ingredient is a family of boxes of growing dimension, obtained from long integer relations and a uniform increase of all logarithms. The eventual version~\cite{FC} asks whether each individual system satisfies the inequality for all sufficiently large $x$. We show that no threshold works uniformly, even with a growing additive allowance.
+
+\begin{theorem}\label{main}
+Let $M\ge64$ and $Y\ge2$ be integers with $Y^3\le M$. Set
+\[
+ L=1+\lceil 6\log_2 M\rceil,\qquad g=\left\lfloor\frac{\pi(Y)}{L}\right\rfloor .
+\]
+There is an infinite separated system such that, simultaneously for all real $x$ in $[Y^3+1,M+1]$,
+\[
+ A(x)\ \ge\ \pi(x-1)+g\ \ge\ \pi(x)+g-1.
+\]
+The generators can be chosen computable, uniformly in $M,Y$ and their index.
+\end{theorem}
+
+\begin{corollary}\label{asymp}
+For every sufficiently large real $X$,
+\[
+ F(X)\ge \pi(X)+ c\,\frac{X^{1/3}}{(\log X)^2}
+\]
+for an absolute $c>0$. For each fixed $\varepsilon>0$ and large enough $X$, one infinite separated system depending on $X,\varepsilon$ satisfies
+\[
+ \inf_{(\log X)^{3+\varepsilon}\le x\le X} \big(A(x)-\pi(x)\big)
+ \gg_{\varepsilon} \frac{(\log X)^{\varepsilon/3}}{\log\log X}.
+\]
+\end{corollary}
+
+\begin{proof}
+Use $M=\lceil X\rceil$ in both applications. For the first take $Y=\lfloor (X-1)^{1/3}\rfloor$, and for the second take $Y=\lfloor \tfrac12(\log X)^{1+\varepsilon/3}\rfloor$. Apply the prime number theorem to $\pi(Y)$.
+\end{proof}
+
+\section{A list with no short relation}
+
+Start with all primes at most $M$. Make $g$ disjoint lists of length $L$ from the primes at most $Y$. For each such list $p_1,\ldots,p_L$ substitute the following $L+1$ integers:
+\begin{equation}\label{chain}
+ b_0=p_1,\qquad b_i=p_i p_{i+1}^2\quad(1\le i<L),\qquad b_L=p_L.
+\end{equation}
+All inserted entries are at most $Y^3$. Keep the primes not used in the lists. Reindex the resulting collection as $\bk=(b_1,\ldots,b_d)$, where $d=\pi(M)+g\le 2M$. For $u\in\Z_{\ge0}^d$ put
+\[
+ U(u)=\prod_i b_i^{u_i},\qquad t(u)=\log U(u).
+\]
+
+\begin{lemma}\label{long}
+If $u\ne v$ and $U(u)=U(v)$, then $\max(t(u),t(v))\ge M^6\log 2$.
+\end{lemma}
+\begin{proof}
+By unique factorization $z=u-v$ vanishes on each ungrouped prime. On some list~\eqref{chain} it gives a nonzero vector satisfying
+\[
+ z_0+z_1=0,\qquad 2z_i+z_{i+1}=0\quad(1\le i<L).
+\]
+Thus $|z_L|=2^{L-1}|z_1|\ge M^6$. One of $u,v$ uses the corresponding letter at least that many times.
+\end{proof}
+
+The list of integers itself fails separation when $g>0$. The point of the recurrence is to delay every equality until a perturbation much smaller than the spacing between the original letters can act.
+
+\section{Separation at all heights}
+
+Set
+\[
+ H=M^5,\qquad R=M^5-M^3,\qquad \delta=\frac{2}{M^2},\qquad \eta=e^{-H}.
+\]
+For independent $\xi_i$ uniform on $[0,\eta]$, put
+\[
+ a_i=b_i^{1+\delta}e^{\xi_i},\qquad P_u=\prod_i a_i^{u_i}.
+\]
+For every $i$ we have $b_i<a_i<b_i+1$, since
+\[
+ \delta\log M+\eta < \frac{1}{M+1}\le \log(1+1/M)
+\]
+for $M\ge64$. In particular, for $Y^3+1\le x\le M+1$, all the extra letters from the lists are counted, and the original ungrouped primes up to $x-1$ still contribute. This proves the counting bound once separation is established.
+
+\subsection*{Below the cutoff}
+
+Fix $u\ne v$ and let $t=\max(t(u),t(v))<R$. By Lemma~\ref{long} we may assume $U=U(u)=e^t>V=U(v)$. Because $\norm{v}\le t/\log 2$ and all perturbations are nonnegative,
+\begin{align*}
+ P_u-P_v
+ &\ge U^{1+\delta}-V^{1+\delta}
+       - U^{1+\delta}\left(e^{t\eta/\log 2}-1\right)\\
+ &\ge e^{\delta t}\left(1-\frac{2H}{\log 2}\,e^{-M^3}\right)>1 .
+\end{align*}
+For the second inequality use $1-(V/U)^{1+\delta}\ge 1-V/U\ge1/U$ and $e^z-1\le 2z$ for $0\le z\le1$. For the last inequality, $e^{\delta t}\ge1+M^{-2}$ and the subtracted term in parentheses is at most $M^{-3}$, using $e^{M^3}\ge M^{12}/24$. This is where the common increase of the logarithms is used. It provides slack even for consecutive integers $U,V$.
+
+\subsection*{At and above the cutoff}
+
+For every ordered pair $u\ne v$, forbid the closed strip
+\begin{equation}\label{strip}
+ \left|\log P_u-\log P_v\right|
+ \le 2\exp\!\left(-(1+\delta)\max\{R,t\}\right).
+\end{equation}
+If $t\ge R$ and $|P_u-P_v|<1$, then $\max(P_u,P_v)\ge e^{(1+\delta)t}$ and~\eqref{strip} follows from $-\log(1-z)\le2z$ for $0\le z\le1/2$. The strips with $t<R$ are included only for convenience.
+
+Group pairs by $j=\lfloor\max\{R,t\}\rfloor$. The first group includes all $t<R+1$. Since each coordinate of $u$ and $v$ is at most $(j+1)/\log 2$, there are at most $(3(j+1))^{2d}$ pairs in a group. Fix a coordinate $i$ with $u_i\ne v_i$. Conditional on all the other coordinates, the expression inside the absolute value is affine in $\xi_i$ with slope of magnitude at least one. The forbidden interval has length at most $4e^{-(1+\delta)j}$. Dividing by $\eta$ and summing, the probability of any forbidden strip is at most
+\[
+ \sum_{j\ge R} B_j,\qquad B_j=4(3(j+1))^{2d}e^{H-(1+\delta)j}.
+\]
+Here
+\begin{align*}
+ \log B_R&\le \log 4+24M\log M-M^3+2M<-2,\\
+ \frac{B_{j+1}}{B_j}&\le \exp\left(\frac{4M}{R+1}-1\right)<\frac12.
+\end{align*}
+Indeed $3(R+1)\le M^6$ and $(1+\delta)R-H=M^3-2M$. Both strict inequalities hold for $M\ge64$. Hence the sum of the individual probabilities is less than one. This yields the required finite separated list, including all comparisons with the empty product. Order it increasingly.
+
+\section{Infinite extension and effectiveness}
+
+We include an extension argument to make the quantifiers precise and to show that the parameter choices can be made computably.
+
+\begin{lemma}\label{effective}
+In a rational box of positive volume, let a computable sequence of closed strips be given by inequalities $|\ell(z)|\le w$ with nonconstant affine forms $\ell$ and positive widths, all coefficients and widths computable reals. Suppose the sum of the normalized volumes is less than one and has an effective tail bound. The complement contains a computable point, uniformly from these data.
+\end{lemma}
+\begin{proof}
+In any rational subbox, the volume left after deleting finitely many strips is computable. For example, subdivide into rational boxes and certify containment or exclusion by strict interval bounds. At finer meshes with increasing precision the undecided volume tends to zero because the boundaries lie in finitely many hyperplanes. One may search until this volume falls below any requested tolerance. The effective tail bound makes the volume left after \emph{all} deletions computable as well, in units of the original box.
+
+Starting in the original box, successively choose closed rational subboxes of positive remaining volume, each in the interior of the preceding one, with diameter at most $2^{-n}$ at step $n$, avoiding the first $n$ closed strips by a strict margin. Such subboxes exist since the remaining set has positive measure, and they can be found by dovetailing the tests for positive volume and strict separation over rational candidates. The unique point in the nested boxes has the desired properties.
+\end{proof}
+
+For~\eqref{strip} write $\xi_i=\eta z_i$ on the unit cube. Enumerate pairs by nondecreasing $s=\max(\norm{u},\norm{v})$. After all pairs with $s<S$ have been processed, any omitted pair has $t\ge S\log 2\ge S/2$. Thus the sum from $j=\max(R,\lfloor S/2\rfloor)$ onwards supplies an effective tail. The strips use the computable real $\max(R,t)$ directly. Lemma~\ref{effective} yields computable coordinates. Separation allows exact sorting by approximation.
+
+Now take any finite separated list of $d$ computable generators. Add $e^y$, with $y$ uniform on $[K,K+1]$ for a large positive integer $K$ greater than every old logarithm. Equal exponents of the new letter preserve separation. For two vectors of length $d+1$ with unequal last coordinates and $s=\max(\norm{u},\norm{v})$, the larger log product is at least
+\[
+ \max(K,s\log2)\ge (K+s\log 2)/2,
+\]
+since every old generator is at least two. Forbid an absolute difference of log products at most $2\exp(-(K+s\log 2)/2)$. Again this contains every failure of separation. The sum of the probabilities of these strips is bounded by
+\[
+ 4 e^{-K/2}\sum_{s\ge1}(s+1)^{2(d+1)}\,2^{-s/2}.
+\]
+The series has an effective geometric tail by the ratio test. Increasing $K$ makes the displayed bound less than one. Lemma~\ref{effective} applies again. Taking $K$ also larger than $\log(M+1)$ at each extension preserves the initial count on the stated interval. Repetition gives an infinite computable sequence. Every comparison is settled at a finite step. This proves Theorem~\ref{main}.
+
+\section{An obstruction to repeating the construction}\label{obstruction}
+
+The common logarithmic increase depends on the last cutoff. We next show that an infinite system containing a noninteger cannot have arbitrarily large blocks of prime generators of the precise kind used above, even allowing errors much larger than the perturbations in the proof. The exponent $1/500$ is chosen to keep the sieve elementary.
+
+\begin{proposition}\label{block}
+Suppose a separated system contains a noninteger $a$. For every sufficiently large real $N$ and every $0\le\lambda\le1/(4\log N)$, at least
+\[
+ \gg_a N^{1/500}/(\log N)^2
+\]
+primes $N^{1/500}<p\le N$ have no generator within $1/N$ of $p^{1+\lambda}$.
+\end{proposition}
+
+Here is the sieve estimate we will use. All implied constants in the lemma are independent of the choices of residue classes.
+
+\begin{lemma}\label{sieve}
+Let $z=N^{1/500}$ and $T\asymp_a\sqrt N$. For each prime $p\le z$ forbid at most two residue classes modulo $p$, leaving at least one class. Then $\gg T/(\log z)^2$ integers in $[1,T]$ avoid every forbidden class for sufficiently large $N$.
+\end{lemma}
+
+\begin{proof}
+Use a truncated inclusion-exclusion sieve. Write $\rho_p$ for the number of forbidden classes and $w_p=\rho_p/p\le 2/3$. Divide the primes into bins
+\[
+ I_j=\{p:z^{2^{-j-1}}<p\le z^{2^{-j}}\},\qquad j\ge0.
+\]
+Only nonempty bins matter. Each satisfies $\sum_{p\in I_j} w_p\le8$. Indeed,
+$\sum_{p\le x}(\log p)/p\le2\log x$ follows by counting factors in $\lfloor x\rfloor!$ and using $\lfloor x/p\rfloor\ge x/(2p)$ for $p\le x$. Apply this with $x=z^{2^{-j}}$ and $\log p>\tfrac12\log x$.
+
+Let $V_j$ be the indicator of surviving bin $j$. Write $U_j$ and $D_j$ for the inclusion-exclusion polynomials truncated after the even order $k_j=100+2j$ and the odd order $k_j+1$, respectively. Bonferroni gives $0\le V_j\le U_j$ and $D_j\le V_j$. A telescoping product then yields
+\begin{equation}\label{brun}
+ \prod_j V_j\ \ge\ \prod_j U_j
+   -\sum_j(U_j-D_j)\prod_{i\ne j}U_i.
+\end{equation}
+First evaluate the right side in the model where the forbidden-class indicators are independent with probabilities $w_p$. In each bin,
+\[
+ \mathbb E U_j\ge v_j:=\prod_{p\in I_j}(1-w_p)\ge e^{-24},
+ \qquad
+ \mathbb E(U_j-D_j)\le\frac{8^{k_j+1}}{(k_j+1)!}.
+\]
+The lower bound uses $-\log(1-w)\le3w$ on $[0,2/3]$. The sum over $j$ of the ratios of the last upper bounds to $e^{-24}$ is less than $1/2$, by $101!\ge(101/e)^{101}$ and a ratio less than $1/100$ thereafter. Thus the model expectation in~\eqref{brun} is at least $\tfrac12\prod_j v_j\gg(\log z)^{-2}$. The last estimate follows from Mertens' product theorem by comparing $1-2/p$ to $(1-1/p)^2$ for $p>2$, with ratio $1-1/(p-1)^2$.
+
+On expansion, each squarefree modulus $q$ on the right side of~\eqref{brun} occurs with coefficient of magnitude at most one. The subtraction terms have exactly one bin at order $k_j+1$, which identifies that bin uniquely. All moduli are at most
+\[
+ z^{\sum_{j\ge0}(101+2j)2^{-j}}=z^{206}.
+\]
+The Chinese remainder theorem gives an error at most $\prod_{p\mid q}\rho_p\le\tau(q)$ in replacing the count on $[1,T]$ by $T$ times the model probability for each monomial. Here $\tau(q)$ denotes the divisor count. The total error is $O(z^{206}\log z)=o(T/(\log z)^2)$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{block}]
+Fix $a$ and put $\alpha=a^{1/(1+\lambda)}$, $Q=\lfloor\sqrt N\rfloor$. Dirichlet approximation gives coprime positive integers $A,B$ with $B\le Q$ and $|B\alpha-A|\le1/Q$. Uniformly over the stated $\lambda$, we have $\alpha\to a$. Since $a>1$ is not an integer, $A>B\ge2$ for large $N$.
+
+Set $r=1$ for opposite parities of $A,B$ and $r=2$ when both are odd. Thus $r/B\le2/3$. Choose $1\le n_0\le B$ with $A n_0\equiv r\bmod B$, and put $m_0=(A n_0-r)/B>0$. For integer $1\le h\le T=\lfloor Q/(100(1+a))\rfloor$, consider
+\[
+ n=n_0+Bh,\qquad m=m_0+Ah.
+\]
+Both are at most $N$ for large $N$, and
+\[
+ |\alpha n-m|\le r/B+(T+1)/Q<0.69.
+\]
+It follows by the mean value theorem that
+\[
+ |a n^{1+\lambda}-m^{1+\lambda}|
+ \le 0.69(1+\lambda)(aN)^\lambda<0.91
+\]
+for large $N$, since $0.69e^{1/4}<0.91$.
+
+For each prime $p$ the condition $p\mid nm$ rules out at most two residues of $h$. If $p$ divides one slope, it cannot divide the corresponding constant term since $An_0-Bm_0=r$ and $r$ is coprime to both slopes. At $p=2$, two odd slopes give roots of the same parity, and in the other case only one slope is odd. Thus Lemma~\ref{sieve} gives $\gg T/(\log N)^2$ choices with both integers free of prime factors at most $z=N^{1/500}$.
+
+Call a prime missing if it satisfies the conclusion of the proposition. If no missing prime divides $nm$, replace each prime $p$ in $n,m$, with multiplicity, by a corresponding generator within $1/N$ of $p^{1+\lambda}$. These generators are distinct for different primes and exceed $a$ for large $N$. Each integer has at most 500 prime factors counted with multiplicity. Each relative error is at most $1/(Nz)$, so each resulting product differs from the corresponding power by
+\[
+ O\left(N^{1+\lambda}/(Nz)\right)=O(1/z).
+\]
+The two formal products, including $a$ on the first side only, would be less than one apart. Hence every surviving $h$ uses a missing prime. Each such prime accounts for at most $2(T/z+1)$ values of $h$, proving the bound.
+\end{proof}
+
+In particular, the construction of Corollary~\ref{asymp} for a long interval cannot recur unchanged at unbounded cutoffs in one separated system. In that construction $Y$ grows only as a power of $\log M$. All primes in $(M^{1/500},M]$ are eventually ungrouped, and their new values differ from $p^{1+2/M^2}$ by at most $1/M$. Any system beating $\pi(x)$ even once contains a noninteger. Proposition~\ref{block} applies to that fixed generator. It does not exclude constructions with substantially different positions of the generators.
+
+\paragraph{Reproducible checks.}
+The accompanying programs check the chain relations and numerical inequalities with integer and rational arithmetic. They also test the sieve and obstruction on finite instances. They do not enumerate the infinite set of products or compute the real parameters in Lemma~\ref{effective}.
+
+\aiack
+
+\begin{thebibliography}{9}\small
+\bibitem{E69}
+P.~Erd\H os, \href{https://www.renyi.hu/~p_erdos/1969-14.pdf}{Some applications of graph theory to number theory} (1969), pp.~77--82, last question on p.~82.
+\bibitem{E77}
+P.~Erd\H os, \href{https://www.renyi.hu/~p_erdos/1977-27.pdf}{Problems and results on combinatorial number theory III} (1977), pp.~43--72, p.~68, question (1).
+\bibitem{E80}
+P.~Erd\H os, \href{https://www.renyi.hu/~p_erdos/1980-03.pdf}{A survey of problems in combinatorial number theory} (1980), pp.~103--104, question (13).
+\bibitem{EP}
+Erd\H os Problem a Day, \href{https://erdosproblemaday.com/report/951}{Well-spaced Beurling integers}, especially sections 1 and 4 on earlier examples and infinite extension, and \href{https://erdosproblemaday.com/submission/4z47nw}{the finite bounds for seven to twelve generators}.
+\bibitem{Box}
+N.~Sothanaphan, \href{https://erdosproblems.ai/wiki/library/number_theory/sothanaphan_2026_probabilistic_box_certification_one_separated_semigroups}{Probabilistic box-certification for one-separated multiplicative semigroup problem} (2026), bibliographic entry and discussion. The finite-box method also estimates a tail of forbidden strips.
+\bibitem{FC}
+Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/951.lean}{Formal Conjectures, Erd\H os 951}, eventual formulation. See also \href{https://erdosproblemaday.com/problem/951}{the problem page}.
+\end{thebibliography}
+\end{document}
